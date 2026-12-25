@@ -18,11 +18,11 @@ NEIGHBORS = 5
 
 
 # 1. Turn each photo into one long row of numbers
-def load_photos(name, images):
+def load_photos(name, images, size=SIZE):
     table = pd.read_csv(f"data/{name}.csv")
     rows = []
     for product_id in table["id"]:
-        photo = Image.open(images / f"{product_id}.jpg").convert("RGB").resize(SIZE)
+        photo = Image.open(images / f"{product_id}.jpg").convert("RGB").resize(size)
         rows.append(np.asarray(photo, dtype=np.float32).ravel() / 255)
     return np.stack(rows), table["articleType"]
 

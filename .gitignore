@@ -1,3 +1,6 @@
 # Data is downloaded from Kaggle, never published here
 data/
 __pycache__/
+
+# Trained models are saved here
+models/
